@@ -10,7 +10,7 @@ I’ve authored [39 merged pull requests across 11 external projects](https://gi
 
 ### Apple Mail · When a retry sends a second email
 
-[![Apple Mail: native reply composition](assets/mail-plate.jpg)](https://github.com/sweetrb/apple-mail-mcp/pull/337)
+[![Apple Mail: native reply composition](assets/correspondence-cover.jpg)](https://github.com/sweetrb/apple-mail-mcp/pull/337)
 
 An SMTP server can accept a message and then disconnect before it confirms delivery. A caller that sees only “failed” might send the same message twice. I [preserved partial and uncertain delivery outcomes](https://github.com/sweetrb/apple-mail-mcp/pull/357) so callers can tell which recipients were accepted and when it’s unsafe to retry.
 
@@ -350,7 +350,7 @@ before merge. The squash commit credits me as its author.
 
 ### Developer tools · The first run matters
 
-[![LinkedIn MCP: the installable Codex plugin](assets/tools-plate.jpg)](https://github.com/stickerdaniel/linkedin-mcp-server/pull/863)
+[![LinkedIn MCP: the installable Codex plugin](assets/patchbay-strip.jpg)](https://github.com/stickerdaniel/linkedin-mcp-server/pull/863)
 
 I [fixed a startup failure](https://github.com/stickerdaniel/linkedin-mcp-server/pull/854) in LinkedIn MCP, then [added its installable Codex plugin](https://github.com/stickerdaniel/linkedin-mcp-server/pull/863). In [liteparse](https://github.com/run-llama/liteparse/pull/313), I fixed nested batch-output paths in both the Rust CLI and the Python binding.
 
@@ -431,7 +431,7 @@ passing and closed their linked issues.
 
 ### Rust · Inside a checkout
 
-[![My Rust repository lab](assets/lab-plate.jpg)](https://github.com/jjoanna2-debug/test-project-tbd)
+[![My Rust repository lab](assets/workbench-study.jpg)](https://github.com/jjoanna2-debug/test-project-tbd)
 
 <details>
 <summary><strong>Repository tooling and diagnostics</strong></summary>

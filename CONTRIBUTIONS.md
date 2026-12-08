@@ -6,7 +6,7 @@ I’ve grouped my contributions by the problem I worked on. Where another mainta
 
 ## Security and trust boundaries
 
-![Bench notes — archival tools on a typesetter’s workbench](assets/lab-plate.jpg)
+![Bench notes — archival tools on a typesetter’s workbench](assets/workbench-study.jpg)
 
 <details>
 <summary>Apple Mail attachment reads</summary>
@@ -163,7 +163,7 @@ and [Apple Photos #60](https://github.com/sweetrb/apple-photos-mcp/pull/60).
 
 ## Mail reliability
 
-![After send — correspondence and a wax seal](assets/mail-plate.jpg)
+![After send — correspondence and a wax seal](assets/correspondence-cover.jpg)
 
 <details>
 <summary>Shared Mail skill guidance</summary>
@@ -370,7 +370,7 @@ change includes all three of my contributed commits.
 
 ### LinkedIn MCP
 
-![First run — cords connected to a patchbay](assets/tools-plate.jpg)
+![First run — cords connected to a patchbay](assets/patchbay-strip.jpg)
 
 <details>
 <summary>LinkedIn MCP</summary>
