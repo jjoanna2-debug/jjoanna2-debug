@@ -430,7 +430,9 @@ passing and closed their linked issues.
 In [my Rust lab](https://github.com/jjoanna2-debug/test-project-tbd), the same repository check can produce a terminal report, JSON, or GitHub annotations. To read its findings locally:
 
 ```sh
-cargo run --quiet --locked --bin check_repo -- --format text
+cargo run --quiet --locked \
+  --bin check_repo -- \
+  --format text
 ```
 
 <details>
