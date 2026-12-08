@@ -10,16 +10,18 @@ I’ve authored [39 merged pull requests across 11 external projects](https://gi
 
 ### Apple Mail · When a retry sends a second email
 
-[![Apple Mail: native reply composition](assets/vellum.webp)](https://github.com/sweetrb/apple-mail-mcp/pull/337)
+[![01 · After send. A translucent envelope on stone.](assets/folio-mail.webp)](https://github.com/sweetrb/apple-mail-mcp/pull/337)
 
 An SMTP server can accept a message and then disconnect before it confirms delivery. A caller that sees only “failed” might send the same message twice. I [preserved partial and uncertain delivery outcomes](https://github.com/sweetrb/apple-mail-mcp/pull/357) so callers can tell which recipients were accepted and when it’s unsafe to retry.
 
-On the composition side, I [bound replies to their source mailbox](https://github.com/sweetrb/apple-mail-mcp/pull/350) and [kept new text outside Mail’s quoted history](https://github.com/sweetrb/apple-mail-mcp/pull/337). XERJ selected the native-editor change as a worked example in its corpus.
+On the composition side, I [bound replies to their source mailbox](https://github.com/sweetrb/apple-mail-mcp/pull/350) and [kept new text outside Mail’s quoted history](https://github.com/sweetrb/apple-mail-mcp/pull/337). On October 28, 2026, [XERJ featured that native-editor change](https://hub.xerj.org/contributors/jjoanna2-debug) as a worked example, crediting me and the [upstream Mail project](https://github.com/sweetrb/apple-mail-mcp).
 
 [![XERJ Corpus Hub contributor](https://hub.xerj.org/contributors/jjoanna2-debug/badge.svg)](https://hub.xerj.org/contributors/jjoanna2-debug)
 
 <details>
 <summary><strong>Mail fixes, releases, and downstream ports</strong></summary>
+
+The [v2.20.55 release](https://github.com/sweetrb/apple-mail-mcp/releases/tag/v2.20.55) is a later reference point. Each entry below links the release or pull request for that change.
 
 <details>
 <summary>Apple Mail attachment reads</summary>
@@ -283,6 +285,8 @@ it does not implement a sign-in service.
 
 ### Native apps · What the user sees
 
+[![02 · Before playback. A coastline on a strip of film.](assets/folio-playback.webp)](https://github.com/iina/iina/pull/6189)
+
 In **IINA**, a valid URL that failed to load could send you back to edit an address that was already correct. I [separated an invalid address from a playback failure](https://github.com/iina/iina/pull/6189), so the player tells you which problem you have.
 
 I also [moved gateway validation off Retransmission’s session thread](https://github.com/retransmission/retransmission/pull/256) so it doesn’t hold up shutdown, and [limited Markdown Preview’s local image reads](https://github.com/pluk-inc/markdown-preview/pull/152) to the document’s directory.
@@ -345,6 +349,8 @@ before merge. The squash commit credits me as its author.
 </details>
 
 ### Developer tools · The first run matters
+
+[![03 · The first run. Two interlocking pieces of paper.](assets/folio-install.webp)](https://github.com/stickerdaniel/linkedin-mcp-server/pull/863)
 
 **LinkedIn MCP.** I [fixed a startup failure](https://github.com/stickerdaniel/linkedin-mcp-server/pull/854), then [packaged the server and workflow as an installable Codex plugin](https://github.com/stickerdaniel/linkedin-mcp-server/pull/863). Installing it doesn’t sign you in.
 
@@ -427,6 +433,8 @@ passing and closed their linked issues.
 
 ### Rust · Inside a checkout
 
+[![04 · Inside the checkout. A stack of indexed cards.](assets/folio-checkout.webp)](https://github.com/jjoanna2-debug/test-project-tbd)
+
 In [my Rust lab](https://github.com/jjoanna2-debug/test-project-tbd), the same repository check can produce a terminal report, JSON, or GitHub annotations. To read its findings locally:
 
 ```sh
@@ -440,16 +448,25 @@ cargo run --quiet --locked \
 
 The scanner limits how far it traverses a checkout and how much data it reads. It flags credential patterns and GitHub Actions configuration problems. Use `--format json` for machine-readable findings or `--format github` for annotations.
 
+The [repository’s pull requests](https://github.com/jjoanna2-debug/test-project-tbd/pulls?q=is%3Apr+author%3Ajjoanna2-debug) trace those checks from traversal through reporting. This [Basic Checks run](https://github.com/jjoanna2-debug/test-project-tbd/actions/runs/31983407142) records the result for that revision.
+
 </details>
 
 ## Current upstream work
 
-| Project | Open pull request |
-| --- | --- |
-| IINA | [Save playlist entries relative to the playlist](https://github.com/iina/iina/pull/6190) · [Check the plugin repository’s actual default branch](https://github.com/iina/iina/pull/6191) |
-| Transmission | [Prevent shutdown hangs during UPnP gateway validation](https://github.com/transmission/transmission/pull/8984) |
-| Daytona | [Document how to extend Sapat providers](https://github.com/daytona/content/pull/181) |
+**IINA** · [Save playlist entries relative to the playlist](https://github.com/iina/iina/pull/6190) · [Check the plugin repository’s actual default branch](https://github.com/iina/iina/pull/6191)
+
+**Transmission** · [Prevent shutdown hangs during UPnP gateway validation](https://github.com/transmission/transmission/pull/8984)
+
+**Daytona** · [Document how to extend Sapat providers](https://github.com/daytona/content/pull/181)
+
+<details>
+<summary><strong>Bug reports</strong></summary>
+
+I reported [regressions in Proton Mail for iOS](https://github.com/ProtonMail/ios-mail/issues/109), a [desktop configuration reset](https://github.com/openai/codex/issues/34807), and a [security scan that never finished](https://github.com/openai/codex/issues/33994).
+
+</details>
 
 ## Work with me
 
-I’m available for security reviews, difficult bug fixes, repository maintenance, and technical writing. [Get in touch on LinkedIn](https://us.linkedin.com/in/jeanclaudejoanna) or [sponsor my open-source work](https://github.com/sponsors/jjoanna2-debug).
+I work across Rust, Swift, TypeScript, and Python. I keep patches focused and test the behavior that led to the report. For security reviews, difficult bug fixes, CI improvements, maintenance, or technical writing, [get in touch on LinkedIn](https://us.linkedin.com/in/jeanclaudejoanna) or [sponsor my open-source work](https://github.com/sponsors/jjoanna2-debug).

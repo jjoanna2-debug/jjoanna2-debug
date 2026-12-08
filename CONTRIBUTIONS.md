@@ -6,6 +6,8 @@ I’ve grouped my contributions by the problem I worked on. Where another mainta
 
 ## Security and trust boundaries
 
+![I · Access boundaries. Indexed records.](assets/record-boundaries.webp)
+
 <details>
 <summary>Apple Mail attachment reads</summary>
 
@@ -161,7 +163,7 @@ and [Apple Photos #60](https://github.com/sweetrb/apple-photos-mcp/pull/60).
 
 ## Mail reliability
 
-![Translucent envelope on warm stone](assets/vellum.webp)
+![II · Mail reliability. Translucent envelope on stone.](assets/record-mail.webp)
 
 <details>
 <summary>Shared Mail skill guidance</summary>
@@ -283,6 +285,8 @@ it does not implement a sign-in service.
 
 ## Applications and developer tools
 
+![III · Apps and tools. A frame of film.](assets/record-apps.webp)
+
 <details>
 <summary>GoalBuddy</summary>
 
@@ -365,6 +369,8 @@ change includes all three of my contributed commits.
 </details>
 
 ### LinkedIn MCP
+
+![IV · LinkedIn MCP. Interlocking paper tabs.](assets/record-plugin.webp)
 
 <details>
 <summary>LinkedIn MCP</summary>
