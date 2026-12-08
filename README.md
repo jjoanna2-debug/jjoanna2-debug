@@ -283,13 +283,9 @@ it does not implement a sign-in service.
 
 ### Native apps · What the user sees
 
-<p align="center"><a href="https://github.com/iina/iina/pull/6189"><img src="assets/prism.webp" width="620" alt="IINA: distinguishing invalid URLs from network failures"></a></p>
+In **IINA**, a valid URL that failed to load could send you back to edit an address that was already correct. I [separated an invalid address from a playback failure](https://github.com/iina/iina/pull/6189), so the player tells you which problem you have.
 
-| Project | What I changed |
-| --- | --- |
-| [IINA](https://github.com/iina/iina/pull/6189) | Distinguished malformed URLs from network failures so the error points to the right problem. |
-| [Retransmission](https://github.com/retransmission/retransmission/pull/256) | Moved blocking gateway validation off the session thread so it doesn’t hold up shutdown. |
-| [Markdown Preview](https://github.com/pluk-inc/markdown-preview/pull/152) | Kept Quick Look’s local image reads inside the document’s directory. |
+I also [moved gateway validation off Retransmission’s session thread](https://github.com/retransmission/retransmission/pull/256) so it doesn’t hold up shutdown, and [limited Markdown Preview’s local image reads](https://github.com/pluk-inc/markdown-preview/pull/152) to the document’s directory.
 
 <details>
 <summary><strong>Native app contributions</strong></summary>
@@ -350,9 +346,9 @@ before merge. The squash commit credits me as its author.
 
 ### Developer tools · The first run matters
 
-[![LinkedIn MCP: the installable Codex plugin](assets/connection.webp)](https://github.com/stickerdaniel/linkedin-mcp-server/pull/863)
+**LinkedIn MCP.** I [fixed a startup failure](https://github.com/stickerdaniel/linkedin-mcp-server/pull/854), then [packaged the server and workflow as an installable Codex plugin](https://github.com/stickerdaniel/linkedin-mcp-server/pull/863). Installing it doesn’t sign you in.
 
-I [fixed a startup failure](https://github.com/stickerdaniel/linkedin-mcp-server/pull/854) in LinkedIn MCP, then [added its installable Codex plugin](https://github.com/stickerdaniel/linkedin-mcp-server/pull/863). In [liteparse](https://github.com/run-llama/liteparse/pull/313), I fixed nested batch-output paths in both the Rust CLI and the Python binding.
+**liteparse.** I [fixed nested batch-output paths](https://github.com/run-llama/liteparse/pull/313) in both the Rust CLI and the Python binding.
 
 <details>
 <summary><strong>Developer tool contributions</strong></summary>
@@ -431,12 +427,16 @@ passing and closed their linked issues.
 
 ### Rust · Inside a checkout
 
-<p align="center"><a href="https://github.com/jjoanna2-debug/test-project-tbd"><img src="assets/circuit.webp" width="540" alt="My Rust repository lab"></a></p>
+In [my Rust lab](https://github.com/jjoanna2-debug/test-project-tbd), the same repository check can produce a terminal report, JSON, or GitHub annotations. To read its findings locally:
+
+```sh
+cargo run --quiet --locked --bin check_repo -- --format text
+```
 
 <details>
 <summary><strong>Repository tooling and diagnostics</strong></summary>
 
-In [my Rust repository lab](https://github.com/jjoanna2-debug/test-project-tbd), I build tools that inspect a checkout without following it indefinitely or reading arbitrary amounts of data. The repository doctor reports credential patterns and GitHub Actions configuration problems as text, JSON, or annotations.
+The scanner limits how far it traverses a checkout and how much data it reads. It flags credential patterns and GitHub Actions configuration problems. Use `--format json` for machine-readable findings or `--format github` for annotations.
 
 </details>
 

@@ -6,8 +6,6 @@ I’ve grouped my contributions by the problem I worked on. Where another mainta
 
 ## Security and trust boundaries
 
-<p align="center"><img src="assets/circuit.webp" width="540" alt="Inside an open electronic module"></p>
-
 <details>
 <summary>Apple Mail attachment reads</summary>
 
@@ -285,8 +283,6 @@ it does not implement a sign-in service.
 
 ## Applications and developer tools
 
-<p align="center"><img src="assets/prism.webp" width="620" alt="Light refracted through an optical prism"></p>
-
 <details>
 <summary>GoalBuddy</summary>
 
@@ -369,8 +365,6 @@ change includes all three of my contributed commits.
 </details>
 
 ### LinkedIn MCP
-
-![A braided cable and its matching port](assets/connection.webp)
 
 <details>
 <summary>LinkedIn MCP</summary>
