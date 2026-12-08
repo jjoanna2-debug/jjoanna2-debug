@@ -2,7 +2,11 @@
 
 I’ve grouped my contributions by the problem I worked on. Where another maintainer carried a patch forward, I link both changes.
 
-### Security and trust boundaries
+[← Profile](README.md)　·　[Security](#security-and-trust-boundaries)　·　[Mail](#mail-reliability)　·　[Applications and tools](#applications-and-developer-tools)
+
+## Security and trust boundaries
+
+![Bench notes — archival tools on a typesetter’s workbench](assets/lab-plate.jpg)
 
 - **Apple Mail attachment reads:** I bounded decoded inline results to 3 MiB,
   with larger attachments directed to `save-attachment` and the separate
@@ -102,7 +106,9 @@ I’ve grouped my contributions by the problem I worked on. Where another mainta
   [Apple Numbers #49](https://github.com/sweetrb/apple-numbers-mcp/pull/49),
   and [Apple Photos #60](https://github.com/sweetrb/apple-photos-mcp/pull/60).
 
-### Reliability and product behavior
+## Mail reliability
+
+![After send — correspondence and a wax seal](assets/mail-plate.jpg)
 
 - **Shared Mail skill guidance:** I aligned the shared skill with SMTP delivery
   outcomes, numeric reply-source scope, and native-editor requirements in
@@ -182,6 +188,10 @@ I’ve grouped my contributions by the problem I worked on. Where another mainta
   authentication. The merged design documents provider sign-in requirements;
   it does not implement a sign-in service.
 
+## Applications and developer tools
+
+![In focus — a film projector lens](assets/native-plate.jpg)
+
 - **GoalBuddy:** I aligned runtime receipt contracts ([#28](https://github.com/tolimarchuk/goalbuddy/pull/28)),
   exposed residual Codex state ([#29](https://github.com/tolimarchuk/goalbuddy/pull/29)),
   added deterministic reset cleanup ([#30](https://github.com/tolimarchuk/goalbuddy/pull/30)),
@@ -222,6 +232,10 @@ I’ve grouped my contributions by the problem I worked on. Where another mainta
   [#300](https://github.com/VasiHemanth/tokentelemetry/pull/300) landed first so
   lockfile-only dependency updates also reach existing installs. The merged
   change includes all three of my contributed commits.
+
+### LinkedIn MCP
+
+![First run — cords connected to a patchbay](assets/tools-plate.jpg)
 
 - **LinkedIn MCP:** I restored fresh-install initialization in
   [#854](https://github.com/stickerdaniel/linkedin-mcp-server/pull/854) by keeping FastMCP below v4 while

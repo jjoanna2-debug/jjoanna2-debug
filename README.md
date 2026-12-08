@@ -10,6 +10,8 @@ I’ve authored [39 merged pull requests across 11 external projects](https://gi
 
 ### Apple Mail · When a retry sends a second email
 
+![A sealed envelope beside the words “After send.”](assets/mail-plate.jpg)
+
 An SMTP server can accept a message and then disconnect before it confirms delivery. A caller that sees only “failed” might send the same message twice. I [preserved partial and uncertain delivery outcomes](https://github.com/sweetrb/apple-mail-mcp/pull/357) so callers can tell which recipients were accepted and when it’s unsafe to retry.
 
 On the composition side, I [bound replies to their source mailbox](https://github.com/sweetrb/apple-mail-mcp/pull/350) and [kept new text outside Mail’s quoted history](https://github.com/sweetrb/apple-mail-mcp/pull/337). XERJ selected the native-editor change as a worked example in its corpus.
@@ -17,6 +19,8 @@ On the composition side, I [bound replies to their source mailbox](https://githu
 [![XERJ Corpus Hub contributor](https://hub.xerj.org/contributors/jjoanna2-debug/badge.svg)](https://hub.xerj.org/contributors/jjoanna2-debug)
 
 ### Native apps · What the user sees
+
+![A projector lens beside the words “In focus.”](assets/native-plate.jpg)
 
 | Project | What I changed |
 | --- | --- |
@@ -26,7 +30,13 @@ On the composition side, I [bound replies to their source mailbox](https://githu
 
 ### Developer tools · The first run matters
 
+![A patchbay beside the words “First run.”](assets/tools-plate.jpg)
+
 I [fixed a startup failure](https://github.com/stickerdaniel/linkedin-mcp-server/pull/854) in LinkedIn MCP, then [added its installable Codex plugin](https://github.com/stickerdaniel/linkedin-mcp-server/pull/863). In [liteparse](https://github.com/run-llama/liteparse/pull/313), I fixed nested batch-output paths in both the Rust CLI and the Python binding.
+
+### Rust · Inside a checkout
+
+![A typesetter’s workbench beside the words “Bench notes.”](assets/lab-plate.jpg)
 
 In [my Rust repository lab](https://github.com/jjoanna2-debug/test-project-tbd), I build tools that inspect a checkout without following it indefinitely or reading arbitrary amounts of data. The repository doctor reports credential patterns and GitHub Actions configuration problems as text, JSON, or annotations.
 
