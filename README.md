@@ -2,7 +2,7 @@
 
 I work on the parts of software people notice when something goes wrong: a reply leaves from the wrong account, a media player blames the network for an invalid URL, or an app hangs when you quit. Most of my patches start with a small question: **what actually happened, and what did the software tell you happened?**
 
-[Selected work](#selected-open-source-work) · [Open pull requests](#current-upstream-work) · [Contribution record](CONTRIBUTIONS.md) · [Contact](#work-with-me)
+[Apple Mail](#apple-mail--when-a-retry-sends-a-second-email) · [Native apps](#native-apps--what-the-user-sees) · [Developer tools](#developer-tools--the-first-run-matters) · [Rust lab](#rust--inside-a-checkout) · [Open PRs](#current-upstream-work) · [Contribution record](CONTRIBUTIONS.md) · [Contact](#work-with-me)
 
 ## Selected open-source work
 
@@ -10,7 +10,7 @@ I’ve authored [39 merged pull requests across 11 external projects](https://gi
 
 ### Apple Mail · When a retry sends a second email
 
-![A sealed envelope beside the words “After send.”](assets/mail-plate.jpg)
+[![Apple Mail: native reply composition](assets/mail-plate.jpg)](https://github.com/sweetrb/apple-mail-mcp/pull/337)
 
 An SMTP server can accept a message and then disconnect before it confirms delivery. A caller that sees only “failed” might send the same message twice. I [preserved partial and uncertain delivery outcomes](https://github.com/sweetrb/apple-mail-mcp/pull/357) so callers can tell which recipients were accepted and when it’s unsafe to retry.
 
@@ -283,7 +283,7 @@ it does not implement a sign-in service.
 
 ### Native apps · What the user sees
 
-![A projector lens beside the words “In focus.”](assets/native-plate.jpg)
+[![IINA: distinguishing invalid URLs from network failures](assets/native-plate.jpg)](https://github.com/iina/iina/pull/6189)
 
 | Project | What I changed |
 | --- | --- |
@@ -350,7 +350,7 @@ before merge. The squash commit credits me as its author.
 
 ### Developer tools · The first run matters
 
-![A patchbay beside the words “First run.”](assets/tools-plate.jpg)
+[![LinkedIn MCP: the installable Codex plugin](assets/tools-plate.jpg)](https://github.com/stickerdaniel/linkedin-mcp-server/pull/863)
 
 I [fixed a startup failure](https://github.com/stickerdaniel/linkedin-mcp-server/pull/854) in LinkedIn MCP, then [added its installable Codex plugin](https://github.com/stickerdaniel/linkedin-mcp-server/pull/863). In [liteparse](https://github.com/run-llama/liteparse/pull/313), I fixed nested batch-output paths in both the Rust CLI and the Python binding.
 
@@ -431,7 +431,7 @@ passing and closed their linked issues.
 
 ### Rust · Inside a checkout
 
-![A typesetter’s workbench beside the words “Bench notes.”](assets/lab-plate.jpg)
+[![My Rust repository lab](assets/lab-plate.jpg)](https://github.com/jjoanna2-debug/test-project-tbd)
 
 <details>
 <summary><strong>Repository tooling and diagnostics</strong></summary>
