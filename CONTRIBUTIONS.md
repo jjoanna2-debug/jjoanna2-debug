@@ -2,7 +2,7 @@
 
 I’ve grouped my contributions by the problem I worked on. Where another maintainer carried a patch forward, I link both changes.
 
-[← Profile](https://github.com/jjoanna2-debug) · [Security](#security-and-trust-boundaries) · [Mail](#mail-reliability) · [Apps](#apps-and-tools) · [LinkedIn MCP](#linkedin-mcp)
+[← Profile](https://github.com/jjoanna2-debug) · [Security](#security-and-trust-boundaries) · [Mail](#mail-reliability) · [Apps](#apps-and-tools) · [LinkedIn](#linkedin-mcp)
 
 ## Security and trust boundaries
 
