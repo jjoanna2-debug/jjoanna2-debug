@@ -2,7 +2,8 @@
 
 I work on the parts of software people notice when something goes wrong: a reply leaves from the wrong account, a media player blames a perfectly good URL, or an app hangs when you quit. Most of my patches start with a small question: **what actually happened, and what did the software tell you happened?**
 
-[Apple Mail](#apple-mail--when-a-retry-sends-a-second-email) · [Native apps](#native-apps--what-the-user-sees) · [Developer tools](#developer-tools--installation) · [Rust lab](#rust--inside-a-checkout) · [Open PRs](#current-upstream-work) · [Contribution record](CONTRIBUTIONS.md) · [Contact](#work-with-me)
+[Apple Mail](#apple-mail--when-a-retry-sends-a-second-email) · [Native apps](#native-apps--what-the-user-sees) · [Tools](#developer-tools--installation) · [Rust lab](#rust--inside-a-checkout)<br>
+[Open PRs](#current-upstream-work) · [Contribution record](CONTRIBUTIONS.md) · [Contact](#work-with-me)
 
 ## Selected open-source work
 
@@ -41,7 +42,7 @@ handles attachment names that use different Unicode normalization forms.
 </details>
 
 <details>
-<summary>Apple Mail SMTP outcomes and source identity</summary>
+<summary>SMTP outcomes and source identity</summary>
 
 In
 [#357](https://github.com/sweetrb/apple-mail-mcp/pull/357), I made partial

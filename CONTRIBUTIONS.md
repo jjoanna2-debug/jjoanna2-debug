@@ -2,7 +2,7 @@
 
 I’ve grouped my contributions by the problem I worked on. Where another maintainer carried a patch forward, I link both changes.
 
-[← Profile](https://github.com/jjoanna2-debug) · [Security](#security-and-trust-boundaries) · [Mail](#mail-reliability) · [Apps and tools](#applications-and-developer-tools) · [LinkedIn MCP](#linkedin-mcp)
+[← Profile](https://github.com/jjoanna2-debug) · [Security](#security-and-trust-boundaries) · [Mail](#mail-reliability) · [Apps](#apps-and-tools) · [LinkedIn MCP](#linkedin-mcp)
 
 ## Security and trust boundaries
 
@@ -28,7 +28,7 @@ handles attachment names that use different Unicode normalization forms.
 </details>
 
 <details>
-<summary>Apple Mail SMTP outcomes and source identity</summary>
+<summary>SMTP outcomes and source identity</summary>
 
 In
 [#357](https://github.com/sweetrb/apple-mail-mcp/pull/357), I made partial
@@ -275,7 +275,9 @@ it does not implement a sign-in service.
 
 </details>
 
-## Applications and developer tools
+<a name="applications-and-developer-tools"></a>
+
+## Apps and tools
 
 ![III · Apps and tools. A frame of film.](assets/record-apps.webp)
 
