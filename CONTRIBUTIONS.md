@@ -2,7 +2,7 @@
 
 I’ve grouped my contributions by the problem I worked on. Where another maintainer carried a patch forward, I link both changes.
 
-[← Profile](README.md)　·　[Security](#security-and-trust-boundaries)　·　[Mail](#mail-reliability)　·　[Applications and tools](#applications-and-developer-tools)
+[← Profile](https://github.com/jjoanna2-debug) · [Security](#security-and-trust-boundaries) · [Mail](#mail-reliability) · [Apps and tools](#applications-and-developer-tools) · [LinkedIn MCP](#linkedin-mcp)
 
 ## Security and trust boundaries
 
@@ -21,7 +21,9 @@ response. Rob Sweet carried my commit from
 authorship; #362 closed unmerged. It shipped in
 [v2.20.51](https://github.com/sweetrb/apple-mail-mcp/releases/tag/v2.20.51).
 Synthetic fixtures and a local protocol server cover the new inline path;
-live-provider behavior was not tested.
+live-provider behavior was not tested. A separate [upstream fix in
+v2.20.55](https://github.com/sweetrb/apple-mail-mcp/releases/tag/v2.20.55)
+handles attachment names that use different Unicode normalization forms.
 
 </details>
 
@@ -35,8 +37,11 @@ distinguish them from successful submissions and avoid unsafe full retries.
 I also bound unscoped numeric reply and forward sources to the correct account
 and preserved their original MIME quotations. The change shipped in
 [v2.20.49](https://github.com/sweetrb/apple-mail-mcp/releases/tag/v2.20.49)
-and remains included in the later
-[v2.20.50 release](https://github.com/sweetrb/apple-mail-mcp/releases/tag/v2.20.50).
+and was also included in
+[v2.20.50](https://github.com/sweetrb/apple-mail-mcp/releases/tag/v2.20.50).
+Upstream later [refined certificate error handling in v2.20.78](https://github.com/sweetrb/apple-mail-mcp/releases/tag/v2.20.78):
+a rejected certificate during the handshake means the message was never
+sent, while a connection reset after submission can still leave the outcome unknown.
 
 </details>
 
@@ -135,19 +140,6 @@ the Codex MCP runtime pin ([#166](https://github.com/sweetrb/apple-mail-mcp/pull
 constrained outbound attachment reads ([#168](https://github.com/sweetrb/apple-mail-mcp/pull/168)),
 and shared validation schemas ([#169](https://github.com/sweetrb/apple-mail-mcp/pull/169)).
 These changes shipped in [v2.10.31](https://github.com/sweetrb/apple-mail-mcp/releases/tag/v2.10.31).
-
-</details>
-
-<details>
-<summary>Markdown Preview</summary>
-
-I fixed Quick Look asset containment in
-[#152](https://github.com/pluk-inc/markdown-preview/pull/152) and added native
-trackpad pinch zoom in [#156](https://github.com/pluk-inc/markdown-preview/pull/156),
-both credited in [v0.0.29](https://github.com/pluk-inc/markdown-preview/releases/tag/v0.0.29).
-I also repaired large-document selection in read mode with
-[#185](https://github.com/pluk-inc/markdown-preview/pull/185), released in
-[v0.0.34](https://github.com/pluk-inc/markdown-preview/releases/tag/v0.0.34).
 
 </details>
 
@@ -288,6 +280,19 @@ it does not implement a sign-in service.
 ![III · Apps and tools. A frame of film.](assets/record-apps.webp)
 
 <details>
+<summary>Markdown Preview</summary>
+
+I fixed Quick Look asset containment in
+[#152](https://github.com/pluk-inc/markdown-preview/pull/152) and added native
+trackpad pinch zoom in [#156](https://github.com/pluk-inc/markdown-preview/pull/156),
+both credited in [v0.0.29](https://github.com/pluk-inc/markdown-preview/releases/tag/v0.0.29).
+I also repaired large-document selection in read mode with
+[#185](https://github.com/pluk-inc/markdown-preview/pull/185), released in
+[v0.0.34](https://github.com/pluk-inc/markdown-preview/releases/tag/v0.0.34).
+
+</details>
+
+<details>
 <summary>GoalBuddy</summary>
 
 I aligned runtime receipt contracts ([#28](https://github.com/tolimarchuk/goalbuddy/pull/28)),
@@ -360,15 +365,15 @@ I made the default dashboard loopback-only while
 preserving explicit remote access in
 [#299](https://github.com/VasiHemanth/tokentelemetry/pull/299). I also corrected
 the Node 20.9 minimum, updated vulnerable frontend dependencies, and resolved
-existing lint failures. The maintainer independently
-reproduced the LAN exposure and verified both launch modes before merging;
-[#300](https://github.com/VasiHemanth/tokentelemetry/pull/300) landed first so
-lockfile-only dependency updates also reach existing installs. The merged
-change includes all three of my contributed commits.
+existing lint failures. The maintainer reproduced the LAN exposure and
+verified both launch modes before merging all three of my commits.
+The maintainer’s separate [lockfile fix (#300)](https://github.com/VasiHemanth/tokentelemetry/pull/300)
+landed first so existing installations also pick up dependency updates
+when only the lockfile changes.
 
 </details>
 
-### LinkedIn MCP
+## LinkedIn MCP
 
 ![IV · LinkedIn MCP. Interlocking paper tabs.](assets/record-plugin.webp)
 

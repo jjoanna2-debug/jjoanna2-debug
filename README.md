@@ -1,18 +1,18 @@
 <img src="assets/masthead.svg" width="100%" alt="Jean-Claude Joanna — open-source engineering">
 
-I work on the parts of software people notice when something goes wrong: a reply leaves from the wrong account, a media player blames the network for an invalid URL, or an app hangs when you quit. Most of my patches start with a small question: **what actually happened, and what did the software tell you happened?**
+I work on the parts of software people notice when something goes wrong: a reply leaves from the wrong account, a media player blames a perfectly good URL, or an app hangs when you quit. Most of my patches start with a small question: **what actually happened, and what did the software tell you happened?**
 
-[Apple Mail](#apple-mail--when-a-retry-sends-a-second-email) · [Native apps](#native-apps--what-the-user-sees) · [Developer tools](#developer-tools--the-first-run-matters) · [Rust lab](#rust--inside-a-checkout) · [Open PRs](#current-upstream-work) · [Contribution record](CONTRIBUTIONS.md) · [Contact](#work-with-me)
+[Apple Mail](#apple-mail--when-a-retry-sends-a-second-email) · [Native apps](#native-apps--what-the-user-sees) · [Developer tools](#developer-tools--installation) · [Rust lab](#rust--inside-a-checkout) · [Open PRs](#current-upstream-work) · [Contribution record](CONTRIBUTIONS.md) · [Contact](#work-with-me)
 
 ## Selected open-source work
 
-I’ve authored [39 merged pull requests across 11 external projects](https://github.com/pulls?q=is%3Apr+author%3Ajjoanna2-debug+is%3Amerged+-user%3Ajjoanna2-debug). Maintainers have also carried my patches into other releases and projects. I credit those separately in my [contribution record](CONTRIBUTIONS.md).
+I’ve authored [39 merged pull requests across 11 external projects](https://github.com/search?q=is%3Apr+author%3Ajjoanna2-debug+is%3Amerged+-user%3Ajjoanna2-debug+is%3Apublic&type=pullrequests). Maintainers have also carried my patches into other releases and projects. I credit those separately in my [contribution record](CONTRIBUTIONS.md).
 
 ### Apple Mail · When a retry sends a second email
 
-[![01 · After send. A translucent envelope on stone.](assets/folio-mail.webp)](https://github.com/sweetrb/apple-mail-mcp/pull/337)
+[![01 · After send. A translucent envelope on stone.](assets/folio-mail.webp)](https://github.com/sweetrb/apple-mail-mcp/pull/357)
 
-An SMTP server can accept a message and then disconnect before it confirms delivery. A caller that sees only “failed” might send the same message twice. I [preserved partial and uncertain delivery outcomes](https://github.com/sweetrb/apple-mail-mcp/pull/357) so callers can tell which recipients were accepted and when it’s unsafe to retry.
+An SMTP server can accept a message and disconnect before the sender receives its acknowledgment. A caller that sees only “failed” might send the same message twice. I [preserved partial and uncertain delivery outcomes](https://github.com/sweetrb/apple-mail-mcp/pull/357) so callers can tell which recipients were accepted and when it’s unsafe to retry.
 
 On the composition side, I [bound replies to their source mailbox](https://github.com/sweetrb/apple-mail-mcp/pull/350) and [kept new text outside Mail’s quoted history](https://github.com/sweetrb/apple-mail-mcp/pull/337). On October 28, 2026, [XERJ featured that native-editor change](https://hub.xerj.org/contributors/jjoanna2-debug) as a worked example, crediting me and the [upstream Mail project](https://github.com/sweetrb/apple-mail-mcp).
 
@@ -20,8 +20,6 @@ On the composition side, I [bound replies to their source mailbox](https://githu
 
 <details>
 <summary><strong>Mail fixes, releases, and downstream ports</strong></summary>
-
-The [v2.20.55 release](https://github.com/sweetrb/apple-mail-mcp/releases/tag/v2.20.55) is a later reference point. Each entry below links the release or pull request for that change.
 
 <details>
 <summary>Apple Mail attachment reads</summary>
@@ -36,7 +34,9 @@ response. Rob Sweet carried my commit from
 authorship; #362 closed unmerged. It shipped in
 [v2.20.51](https://github.com/sweetrb/apple-mail-mcp/releases/tag/v2.20.51).
 Synthetic fixtures and a local protocol server cover the new inline path;
-live-provider behavior was not tested.
+live-provider behavior was not tested. A separate [upstream fix in
+v2.20.55](https://github.com/sweetrb/apple-mail-mcp/releases/tag/v2.20.55)
+handles attachment names that use different Unicode normalization forms.
 
 </details>
 
@@ -50,8 +50,11 @@ distinguish them from successful submissions and avoid unsafe full retries.
 I also bound unscoped numeric reply and forward sources to the correct account
 and preserved their original MIME quotations. The change shipped in
 [v2.20.49](https://github.com/sweetrb/apple-mail-mcp/releases/tag/v2.20.49)
-and remains included in the later
-[v2.20.50 release](https://github.com/sweetrb/apple-mail-mcp/releases/tag/v2.20.50).
+and was also included in
+[v2.20.50](https://github.com/sweetrb/apple-mail-mcp/releases/tag/v2.20.50).
+Upstream later [refined certificate error handling in v2.20.78](https://github.com/sweetrb/apple-mail-mcp/releases/tag/v2.20.78):
+a rejected certificate during the handshake means the message was never
+sent, while a connection reset after submission can still leave the outcome unknown.
 
 </details>
 
@@ -287,7 +290,7 @@ it does not implement a sign-in service.
 
 [![02 · Before playback. A coastline on a strip of film.](assets/folio-playback.webp)](https://github.com/iina/iina/pull/6189)
 
-In **IINA**, a valid URL that failed to load could send you back to edit an address that was already correct. I [separated an invalid address from a playback failure](https://github.com/iina/iina/pull/6189), so the player tells you which problem you have.
+**IINA** used to flag a valid URL as invalid when a video failed to load. I [changed the error message](https://github.com/iina/iina/pull/6189) so you know whether to edit the address or investigate playback.
 
 I also [moved gateway validation off Retransmission’s session thread](https://github.com/retransmission/retransmission/pull/256) so it doesn’t hold up shutdown, and [limited Markdown Preview’s local image reads](https://github.com/pluk-inc/markdown-preview/pull/152) to the document’s directory.
 
@@ -348,7 +351,9 @@ before merge. The squash commit credits me as its author.
 
 </details>
 
-### Developer tools · The first run matters
+<a name="developer-tools--the-first-run-matters"></a>
+
+### Developer tools · Installation
 
 [![03 · The first run. Two interlocking pieces of paper.](assets/folio-install.webp)](https://github.com/stickerdaniel/linkedin-mcp-server/pull/863)
 
@@ -393,11 +398,11 @@ I made the default dashboard loopback-only while
 preserving explicit remote access in
 [#299](https://github.com/VasiHemanth/tokentelemetry/pull/299). I also corrected
 the Node 20.9 minimum, updated vulnerable frontend dependencies, and resolved
-existing lint failures. The maintainer independently
-reproduced the LAN exposure and verified both launch modes before merging;
-[#300](https://github.com/VasiHemanth/tokentelemetry/pull/300) landed first so
-lockfile-only dependency updates also reach existing installs. The merged
-change includes all three of my contributed commits.
+existing lint failures. The maintainer reproduced the LAN exposure and
+verified both launch modes before merging all three of my commits.
+The maintainer’s separate [lockfile fix (#300)](https://github.com/VasiHemanth/tokentelemetry/pull/300)
+landed first so existing installations also pick up dependency updates
+when only the lockfile changes.
 
 </details>
 
@@ -448,7 +453,7 @@ cargo run --quiet --locked \
 
 The scanner limits how far it traverses a checkout and how much data it reads. It flags credential patterns and GitHub Actions configuration problems. Use `--format json` for machine-readable findings or `--format github` for annotations.
 
-The [repository’s pull requests](https://github.com/jjoanna2-debug/test-project-tbd/pulls?q=is%3Apr+author%3Ajjoanna2-debug) trace those checks from traversal through reporting. This [Basic Checks run](https://github.com/jjoanna2-debug/test-project-tbd/actions/runs/31983407142) records the result for that revision.
+The [repository’s pull requests](https://github.com/jjoanna2-debug/test-project-tbd/pulls?q=is%3Apr+author%3Ajjoanna2-debug) trace those checks from traversal through reporting. [Basic Checks passed on `4a1b9f0`](https://github.com/jjoanna2-debug/test-project-tbd/actions/runs/31983407142).
 
 </details>
 
@@ -461,9 +466,11 @@ The [repository’s pull requests](https://github.com/jjoanna2-debug/test-projec
 **Daytona** · [Document how to extend Sapat providers](https://github.com/daytona/content/pull/181)
 
 <details>
-<summary><strong>Bug reports</strong></summary>
+<summary><strong>Closed bug reports</strong></summary>
 
-I reported [regressions in Proton Mail for iOS](https://github.com/ProtonMail/ios-mail/issues/109), a [desktop configuration reset](https://github.com/openai/codex/issues/34807), and a [security scan that never finished](https://github.com/openai/codex/issues/33994).
+**Proton Mail** · My [iOS regression report](https://github.com/ProtonMail/ios-mail/issues/109) and [routing request](https://github.com/ProtonMail/WebClients/issues/551) both closed as “not planned” on December 4, 2026.
+
+**Codex** · I reported a [desktop setting that reset on startup](https://github.com/openai/codex/issues/34807) and a [completed security scan that wouldn’t close](https://github.com/openai/codex/issues/33994). Both reports closed as completed.
 
 </details>
 
